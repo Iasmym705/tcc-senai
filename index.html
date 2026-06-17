@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP - WorkPilot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-container">
+        <div class="login-box">
+            <h2>SGF - WS Comunicação</h2>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 20px;">SENAI - TCC</p>
+            
+            <div class="login-group">
+                <input type="text" id="loginEmail" placeholder="Usuário">
+                <input type="password" id="loginPass" placeholder="Senha">
+            </div>
+            
+            <button onclick="realizarLogin()" class="btn-search" style="width: 100%; padding: 12px;">Entrar no Sistema</button>
+            <p id="loginError" style="color: #ef4444; display:none; margin-top:10px; font-size: 0.9rem;"></p>
+        </div>
+    </div>
+
+    <div id="app-content" style="display: none;">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>Painel de Controle de Produção (PCP)</h1>
+                    <p id="user-badge" style="margin: 5px 0 0 0; font-size: 0.85rem; font-weight: bold;"></p>
+                </div>
+                <button onclick="logout()" class="btn-logout">Sair</button>
+            </div>
+            
+            <div class="controls" id="admin-controls" style="display: none;">
+                <input type="text" id="productName" placeholder="Produto / Serviço">
+                <input type="text" id="productCode" placeholder="Cód. Pedido ">
+                <select id="productPriority">
+                    <option value="Normal">Prioridade: Normal</option>
+                    <option value="Alta">Prioridade: Alta</option>
+                    <option value="Crítica">Prioridade: Crítica</option>
+                </select>
+                <button onclick="addOS()" class="btn-add">Abrir Nova O.S.</button>
+            </div>
+            
+            <div class="search-container">
+                <div style="display: flex; gap: 5px;">
+                    <input type="text" id="searchInput" oninput="pesquisarOS()" placeholder="Filtrar pedidos...">
+                    <button onclick="pesquisarOS()" class="btn-search">🔍 Buscar</button>
+                </div>
+                <button onclick="limparPesquisa()" class="btn-clear">Limpar Filtro</button>
+                <button onclick="abrirModalArquivados()" class="btn-archive-view">📁 Ver Arquivados</button>
+                <button id="btn-gerenciar-usuarios" onclick="abrirModalUsuarios()" class="btn-add" style="background-color: #6366f1; display: none;">👤 Gerenciar Operários</button>
+            </div>
+        </header>
+
+        <div class="kpi-container">
+            <div class="kpi-card"><label>O.S. Ativas</label><span id="kpi-ativa">0</span></div>
+            <div class="kpi-card"><label>Concluídas</label><span id="kpi-concluida">0</span></div>
+            <div class="kpi-card"><label>Tempo médio</label><span id="kpi-leadtime">0 min</span></div>
+        </div>
+
+        <main id="board">
+            <div class="column" id="pre-impressao"><h2>Pré-Impressão</h2><div class="list"></div></div>
+            <div class="column" id="impressao"><h2>Impressão</h2><div class="list"></div></div>
+            <div class="column" id="corte"><h2>Corte</h2><div class="list"></div></div>
+            <div class="column" id="acabamento"><h2>Acabamento</h2><div class="list"></div></div>
+            <div class="column" id="expedicao"><h2>Expedição</h2><div class="list"></div></div>
+        </main>
+
+        <section class="history-section" id="history-section-panel">
+            <div class="history-header">
+                <h2>📜 Registro de Atividades Recentes</h2>
+                <button id="btn-mover-arquivo" onclick="limparHistorico()" class="btn-cancel" style="padding: 8px 15px; width: auto; display: none;"> Arquivar O.S.</button>
+            </div>
+            <div id="lista-historico" class="history-grid"></div>
+        </section>
+    </div>
+
+    <div id="modal-arquivados" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📁 Ordens de Serviço Arquivadas </h2>
+                <button onclick="fecharModalArquivados()" class="close-modal">&times;</button>
+            </div>
+            <div id="lista-arquivados" class="history-grid modal-list-scroll"></div>
+        </div>
+    </div>
+
+    <div id="modal-usuarios" class="modal-backdrop">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>👤 Cadastrar Operários </h2>
+                <button onclick="fecharModalUsuarios()" class="close-modal">&times;</button>
+            </div>
+            
+            <div style="background: #334155; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="margin-top: 0; font-size: 1rem; color: #cbd5e1;">Novo Operário</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="text" id="newUsername" placeholder="Nome do Operário (ex: joao)">
+                    <input type="password" id="newUserPassword" placeholder="Senha do Operário">
+                    <button onclick="cadastrarOperario()" class="btn-add" style="width: 100%;">Adicionar Operário</button>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1rem; color: #cbd5e1; margin-bottom: 10px;">Operários Habilitados</h3>
+            <div id="lista-usuarios-cadastrados" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
